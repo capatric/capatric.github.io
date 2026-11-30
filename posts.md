@@ -11,8 +11,10 @@ intro: Notes on infrastructure reliability, hardware-aware debugging, and the en
   <article class="post-card">
     <p class="post-meta">{{ post.date | date: "%B %d, %Y" }}</p>
     <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
-    <p>{{ post.excerpt }}</p>
+    {{ post.excerpt | markdownify }}
     <a class="text-link" href="{{ post.url }}">Read post</a>
   </article>
+{% else %}
+  <p>No posts published yet. <a href="{{ '/' | relative_url }}">Return home</a>.</p>
 {% endfor %}
 </div>

@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Reliability work starts with fewer hidden states"
 date: 2025-11-20
 description: Why simplifying operational state is one of the fastest ways to make systems easier to trust.

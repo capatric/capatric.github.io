@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Automation is only useful when operators can trust it"
 date: 2025-12-16
 description: A short note on building automation that reduces operational risk instead of hiding it.
