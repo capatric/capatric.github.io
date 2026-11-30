@@ -1,9 +1,10 @@
 ---
 layout: page
 title: Posts
-description: Writing archive for Carlos Patricio on reliability, automation, and validation.
+permalink: /posts/
+description: Projects, opinions, and engineering notes by Carlos Patricio.
 eyebrow: Writing
-intro: Notes on infrastructure reliability, hardware-aware debugging, and the engineering habits that keep systems maintainable.
+intro: Projects, opinions, and notes on engineering.
 ---
 
 <div class="post-list">
