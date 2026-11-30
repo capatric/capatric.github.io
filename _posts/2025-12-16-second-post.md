@@ -55,7 +55,14 @@ journalctl -u nginx --since "1 hour ago"
 
 ## Picture example
 
-![A dog]({{ '/assets/images/perrito.jpeg' | relative_url }})
+<figure style="max-width: 400px; margin: 1.5rem auto; text-align: center;">
+  <img src="{{ '/assets/images/perrito.jpeg' | relative_url }}"
+       alt="A dog"
+       style="display: block; width: 100%; border-radius: 12px;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.9em; color: #666;">
+    My dog taking a break. Photo by Carlos.
+  </figcaption>
+</figure>
 
 ## Closing thought
 
