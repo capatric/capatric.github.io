@@ -44,6 +44,19 @@ Some of the best improvements are not complicated:
 
 These details make a script feel dependable instead of fragile.
 
+## Code example
+
+Check a service with `systemctl`:
+
+```bash
+systemctl status nginx
+journalctl -u nginx --since "1 hour ago"
+```
+
+## Picture example
+
+![A dog]({{ '/assets/images/perrito.jpeg' | relative_url }})
+
 ## Closing thought
 
 The point of automation is not to look sophisticated. The point is to let operators move faster without losing confidence in the system they are touching.
