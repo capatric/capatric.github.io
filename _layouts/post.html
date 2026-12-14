@@ -1,19 +1,97 @@
 ---
 layout: default
 ---
+{% assign total_posts = site.posts | size %}
+{% assign post_number = 0 %}
+{% for p in site.posts %}
+  {% if p.url == page.url %}
+    {% assign post_number = forloop.index %}
+  {% endif %}
+{% endfor %}
+{% assign post_category = page.category | default: 'Engineering' | upcase %}
+{% assign post_topic = page.topic | default: post_category | upcase %}
+{% assign post_read_time = page.read_time | default: '4 MIN' | upcase %}
 
-<article class="post">
-    <header class="post-header">
-        <p class="eyebrow">Writing</p>
-        <h1>{{ page.title }}</h1>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-    </header>
-    
-    <div class="post-content">
-        {{ content }}
+<div class="swiss-split post-detail-split">
+  <!-- Left Column: Entry Metadata & Summary -->
+  <aside class="swiss-sidebar post-sidebar">
+    <div class="post-sidebar-top">
+      <a href="{{ '/posts/' | relative_url }}" class="back-link">
+        <span aria-hidden="true">←</span>
+        <span>Back to posts</span>
+      </a>
+
+      <div class="eyebrow-row post-eyebrow-desktop">
+        <span class="signal-mark" aria-hidden="true"></span>
+        <span class="eyebrow-label tabular-nums">ENTRY {% if post_number < 10 %}0{% endif %}{{ post_number }} · {{ post_category }}</span>
+      </div>
+
+      <div class="eyebrow-row post-eyebrow-mobile">
+        <span class="signal-mark" aria-hidden="true"></span>
+        <span class="eyebrow-label tabular-nums">{{ page.date | date: '%Y-%m-%d' }} · {{ post_category }} · {{ post_read_time }}</span>
+      </div>
+
+      <h1 class="post-title">{{ page.title }}</h1>
+
+      {% if page.excerpt or page.description %}
+      <p class="post-summary">{{ page.excerpt | default: page.description | strip_html }}</p>
+      {% endif %}
     </div>
-    
-    <footer class="post-footer">
-        <a href="{{ '/posts' | relative_url }}">← Back to all posts</a>
-    </footer>
-</article>
+
+    <dl class="spec-dl post-spec-dl">
+      <div class="spec-row">
+        <dt class="spec-key">PUBLISHED</dt>
+        <dd class="spec-val spec-val-mono tabular-nums">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+        </dd>
+      </div>
+      <div class="spec-row">
+        <dt class="spec-key">TOPIC</dt>
+        <dd class="spec-val spec-val-mono">{{ post_topic }}</dd>
+      </div>
+      <div class="spec-row">
+        <dt class="spec-key">READ TIME</dt>
+        <dd class="spec-val spec-val-mono tabular-nums">{{ post_read_time }}</dd>
+      </div>
+    </dl>
+  </aside>
+
+  <!-- Right Column: Article Body -->
+  <article class="swiss-content post-article">
+    <div class="band-header post-article-band">
+      <span class="band-label">ARTICLE // FULL TEXT</span>
+      <span class="band-meta tabular-nums">{% if post_number < 10 %}0{% endif %}{{ post_number }} / {% if total_posts < 10 %}0{% endif %}{{ total_posts }}</span>
+    </div>
+
+    <div class="article-prose">
+      {{ content }}
+    </div>
+
+    <!-- Post Navigation -->
+    <nav aria-label="Post navigation" class="post-pager">
+      {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}" class="post-pager-link">
+        <span class="post-pager-kicker">NEWER POST</span>
+        <span class="post-pager-title">{{ page.next.title }} →</span>
+      </a>
+      {% else %}
+      <a href="{{ '/posts/' | relative_url }}" class="post-pager-link">
+        <span class="post-pager-kicker">ARCHIVE</span>
+        <span class="post-pager-title">← All posts</span>
+      </a>
+      {% endif %}
+
+      {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}" class="post-pager-link post-pager-link-end">
+        <span class="post-pager-kicker">OLDER POST</span>
+        <span class="post-pager-title">{{ page.previous.title }} →</span>
+      </a>
+      {% else %}
+      <a href="{{ '/about/' | relative_url }}" class="post-pager-link post-pager-link-end">
+        <span class="post-pager-kicker">BACKGROUND</span>
+        <span class="post-pager-title">About {{ site.title }} →</span>
+      </a>
+      {% endif %}
+    </nav>
+  </article>
+</div>

@@ -3,6 +3,9 @@ layout: post
 published: true
 title: "3 Protocol Quirks That Caught Me Off Guard Bridging a PLC to IoT"
 date: 2020-05-22
+category: hardware
+topic: "Hardware / Protocols"
+read_time: "4 MIN"
 description: Practical lessons on memory overlaps, buffer offsets, and polling saturation when integrating a Siemens LOGO! with Node-RED.
 excerpt: "The fastest way to save hours of hardware debugging is to treat memory maps and buffers as guilty until proven otherwise."
 ---

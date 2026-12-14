@@ -3,6 +3,9 @@ layout: post
 published: true
 title: "Simulating a Material-Dosing Plant in Factory I/O Before Touching Hardware"
 date: 2020-06-12
+category: systems
+topic: "Systems / Simulation"
+read_time: "4 MIN"
 description: Using Factory I/O, a Siemens LOGO!, and Node-RED to validate multi-tank batch dosing logic safely.
 excerpt: "You don't need a 1:1 replica of every machine to validate control logic—you just need a faithful model of the states and signals."
 ---

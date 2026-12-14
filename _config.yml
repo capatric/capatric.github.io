@@ -7,6 +7,7 @@ github_username: capatric
 linkedin_username: capatric
 baseurl: ""
 lang: en
+location: Zapopan, MX
 social_image: /assets/images/og-card.svg
 
 # Build settings
@@ -24,12 +25,26 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - package.json
+  - package-lock.json
+  - bun.lock
+  - tsconfig.json
+  - metadata.json
+  - server.ts
+  - build.ts
+  - lib
+  - dist
+  - node_modules
+  - public
 
 # Navigation
 navigation:
-  - title: Home
+  - index: "01"
+    title: Home
     url: /
-  - title: About
-    url: /about
-  - title: Posts
-    url: /posts
+  - index: "02"
+    title: About
+    url: /about/
+  - index: "03"
+    title: Posts
+    url: /posts/

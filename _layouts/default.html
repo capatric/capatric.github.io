@@ -1,67 +1,86 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% assign page_title = page.title | default: site.title %}
-    {% assign meta_description = page.description | default: site.description %}
-    {% assign social_image = page.social_image | default: site.social_image %}
-    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-    <meta name="description" content="{{ meta_description }}">
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:title" content="{{ page_title }}">
-    <meta property="og:description" content="{{ meta_description }}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:image" content="{{ social_image | absolute_url }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ page_title }}">
-    <meta name="twitter:description" content="{{ meta_description }}">
-    <meta name="twitter:image" content="{{ social_image | absolute_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% assign page_title = page.title | default: site.title %}
+  {% assign meta_description = page.description | default: site.description %}
+  {% assign social_image = page.social_image | default: site.social_image %}
+  <title>{% if page.title and page.title != 'Home' %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ social_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ social_image | absolute_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body class="layout-{{ page.layout | default: 'default' }} page-{{ page.title | default: 'home' | slugify }}">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <nav class="nav" aria-label="Main navigation">
-        <div class="container">
-            <a href="{{ '/' | relative_url }}" class="nav-brand">{{ site.title }}</a>
-            <div class="nav-links">
-                {% for item in site.navigation %}
-                {% assign item_url_with_slash = item.url | append: '/' %}
-                <a href="{{ item.url | relative_url }}" {% if page.url == item.url or page.url == item_url_with_slash %}class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
-                {% endfor %}
-            </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <!-- Top Datasheet Spec Bar -->
+    <header class="spec-header">
+      <div class="spec-header-inner">
+        <div class="spec-brand-cell">
+          <a href="{{ '/' | relative_url }}" class="spec-brand">{{ site.title | upcase }}</a>
+          <span class="spec-rev tabular-nums">REV {{ site.time | date: '%Y.%m' }}</span>
         </div>
-    </nav>
+        <nav aria-label="Primary navigation" class="spec-nav-cell">
+          <div class="spec-nav-links">
+            {% for item in site.navigation %}
+            {% assign is_active = false %}
+            {% if item.url == '/' %}
+              {% if page.url == '/' or page.url == '/index.html' %}
+                {% assign is_active = true %}
+              {% endif %}
+            {% else %}
+              {% if page.url == item.url or page.url contains item.url %}
+                {% assign is_active = true %}
+              {% endif %}
+            {% endif %}
+            <a href="{{ item.url | relative_url }}" class="spec-nav-link{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
+              {% if item.index %}{{ item.index }} / {% endif %}{{ item.title }}
+            </a>
+            {% endfor %}
+          </div>
+          {% if site.location %}
+          <span class="spec-location">{{ site.location | upcase }}</span>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
 
-    <main id="main-content" class="container" tabindex="-1">
-        {{ content }}
+    <!-- Main Swiss Grid -->
+    <main id="main-content" class="site-main" tabindex="-1">
+      {{ content }}
     </main>
-<footer class="footer">
-    <div class="container footer-flex">
-        
-        <!-- LEFT SIDE: Copyright -->
-        <div class="footer-left">
-            <p class="copyright">© {{ site.time | date: '%Y' }} {{ site.title }}</p>
+
+    <!-- Bottom Spec Footer -->
+    <footer class="spec-footer">
+      <div class="spec-footer-inner">
+        <span class="spec-copyright tabular-nums">© {{ site.time | date: '%Y' }} {{ site.title | upcase }}</span>
+        <div class="spec-footer-links">
+          {% if site.email %}
+          <a href="mailto:{{ site.email }}">Email</a>
+          {% endif %}
+          {% if site.github_username %}
+          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub</a>
+          {% endif %}
+          {% if site.linkedin_username %}
+          <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noreferrer">LinkedIn</a>
+          {% endif %}
         </div>
-
-        <!-- RIGHT SIDE: Links -->
-        <div class="footer-links">
-            {% if site.email %}
-            <a href="mailto:{{ site.email }}" target="_blank">Email</a>
-            {% endif %}
-
-            {% if site.github_username %}
-            <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub</a>
-            {% endif %}
-
-            {% if site.linkedin_username %}
-            <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noreferrer">LinkedIn</a>
-            {% endif %}
-        </div>
-
-    </div>
-</footer>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

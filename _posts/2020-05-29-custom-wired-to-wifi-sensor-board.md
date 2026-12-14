@@ -3,6 +3,9 @@ layout: post
 published: true
 title: "Building a Custom Wired-to-Wi-Fi Board for Field Sensors"
 date: 2020-05-29
+category: hardware
+topic: "Hardware / PCB"
+read_time: "4 MIN"
 description: Designing a custom protocol-converter PCB with ESP8266 and MAX485 to bridge field sensors into an IoT gateway.
 excerpt: "A custom bridge board gives you flexibility at the edge, but every extra hop adds latency you have to budget for."
 ---

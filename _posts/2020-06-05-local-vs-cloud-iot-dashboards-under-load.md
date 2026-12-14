@@ -3,6 +3,9 @@ layout: post
 published: true
 title: "Local vs. Cloud Dashboards in IoT: What Broke Under Heavy Traffic"
 date: 2020-06-05
+category: iot
+topic: "IoT / Telemetry"
+read_time: "4 MIN"
 description: Comparing a local Node-RED dashboard against Ubidots over MQTT during continuous PLC data exchange.
 excerpt: "A responsive local tool beats a fragile remote one every time you're trying to verify real behavior."
 ---

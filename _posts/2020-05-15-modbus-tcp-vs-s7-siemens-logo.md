@@ -3,6 +3,9 @@ layout: post
 published: true
 title: "Why S7 Beat Modbus TCP/IP in My PLC-to-IoT Gateway Tests"
 date: 2020-05-15
+category: iot
+topic: "IoT / Industrial"
+read_time: "4 MIN"
 description: Comparing Modbus TCP/IP and native S7 communication between a Siemens LOGO! PLC and a Raspberry Pi Node-RED gateway.
 excerpt: "When bridging legacy industrial controllers with lightweight edge gateways, ecosystem maturity matters more than raw popularity."
 ---

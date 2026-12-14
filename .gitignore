@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/
+_site/
+.jekyll-cache/
+.sass-cache/
+.DS_Store
